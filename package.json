@@ -1,0 +1,82 @@
+{
+  "name": "openide-ollama",
+  "displayName": "OpenPN",
+  "description": "Local Ollama chat in the side bar (VS Code / Cursor).",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "publisher": "openide",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:openide.chatView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "openide",
+          "title": "OpenPN",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "openide": [
+        {
+          "type": "webview",
+          "id": "openide.chatView",
+          "name": "OpenPN"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "openide.newChat",
+        "title": "OpenPN: New chat"
+      }
+    ],
+    "configuration": {
+      "title": "OpenPN",
+      "properties": {
+        "openide.ollama.baseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "description": "Ollama server base URL (no trailing slash)."
+        },
+        "openide.ollama.model": {
+          "type": "string",
+          "default": "",
+          "description": "Model name used for chat."
+        },
+        "openide.chat.agentPreset": {
+          "type": "string",
+          "enum": ["agent", "ii"],
+          "default": "agent",
+          "description": "Agent preset: Agent (default) or ИИ (план → субагенты по очереди → todo в чате)."
+        },
+        "openide.chat.iiCompressionEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable compressed carry-over context for ИИ preset after final summary."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --allow-missing-repository --allow-package-all-secrets --allow-package-env-file"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.4.0"
+  }
+}

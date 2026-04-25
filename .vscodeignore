@@ -1,0 +1,13 @@
+build.sh
+build.py
+.vscode/**
+.vscode-test/**
+src/**
+.gitignore
+**/tsconfig.json
+**/*.map
+node_modules/**
+!node_modules/@types/**
+*.vsix
+claude-code-main/**
+claude.md
